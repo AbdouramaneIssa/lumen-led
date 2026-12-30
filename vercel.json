@@ -1,1 +1,1 @@
-{ "routes": [{ "src": "/admin(/.*)?", "status": 404 }] }
+{ "routes": [{ "src": "/admin(/.*)?", "dest": "/introuvable", "status": 404 }] }
