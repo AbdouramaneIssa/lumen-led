@@ -52,6 +52,11 @@ async function creerCompte(email: string, password: string) {
   if (r.error?.code === 'email_exists') { const { data } = await db.rpc('liberer_adresse', { p_email: email }); if (data) r = await essai(); }
   return r;
 }
+async function client(req: Request) {
+  const u = await appelant(req); if (!u) throw new Refus('Connectez-vous.', 401);
+  const { data } = await db.from('clients').select('id, telephone').eq('id', u.id).maybeSingle();
+  if (!data) throw new Refus('Compte client introuvable.', 403); return data;
+}
 async function creerMembre(email: string, password: string, nom: string, role: string) {
   const { data, error } = await creerCompte(email, password);
   if (error) throw new Refus(error.code === 'email_exists' ? 'Cette adresse a déjà un compte.' : error.code === 'weak_password' ? 'Ce mot de passe est trop simple.' : 'Le compte n’a pas pu être créé.');
@@ -78,7 +83,7 @@ const actions: Record<string, (d: any, req: Request) => Promise<unknown>> = {
       nouveau = code();
       const { data, error } = await creerCompte(adresseClient(tel), nouveau);
       if (error) throw error;
-      const { error: e } = await db.from('clients').insert({ id: data.user.id, nom, telephone: tel, email });
+      const { error: e } = await db.from('clients').insert({ id: data.user.id, nom, telephone: tel, email, ville, adresse: txt(d.adresse, 200) });
       if (e) { await db.auth.admin.deleteUser(data.user.id); throw e; }
       id = data.user.id;
     }
@@ -88,6 +93,7 @@ const actions: Record<string, (d: any, req: Request) => Promise<unknown>> = {
       if (error.message.includes('article_indisponible')) throw new Refus('Un article de votre panier n’est plus disponible. Retirez-le puis recommencez.', 409);
       throw error;
     }
+    if (connecte) await db.from('clients').update({ ville, adresse: txt(d.adresse, 200) }).eq('id', id!).eq('ville', '');
     const c = data as { id: string; numero: string; total: number };
     return { id: c.id, numero: c.numero, total: c.total, telephone: tel, code: nouveau, connecte };
   },
@@ -115,6 +121,30 @@ const actions: Record<string, (d: any, req: Request) => Promise<unknown>> = {
   async nouveau_passe_membre(d, req) {
     await admin(req); const { data } = await db.from('equipe').select('id').eq('id', d.id).maybeSingle(); if (!data) throw new Refus('Compte introuvable.', 404);
     const passe = code(12); const { error } = await db.auth.admin.updateUserById(d.id, { password: passe }); if (error) throw error; return { passe };
+  },
+  /** Le client modifie son profil */
+  async profil(d, req) {
+    const c = await client(req);
+    const { error } = await db.from('clients').update({ nom: nomDe(d.nom), email: courriel(d.email), ville: txt(d.ville, 80), adresse: txt(d.adresse, 200) }).eq('id', c.id);
+    if (error) throw error; return { ok: true };
+  },
+  /** Le numéro sert à se connecter : le mot de passe est redemandé */
+  async changer_telephone(d, req) {
+    const c = await client(req), tel = telephone(d.telephone); if (tel === c.telephone) throw new Refus('C’est déjà votre numéro.');
+    await limite('chgtel' + c.id, 5, 60);
+    const essai = createClient(Deno.env.get('SUPABASE_URL')!, JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS')!)['default'], { auth: { persistSession: false, autoRefreshToken: false } });
+    const { error: faux } = await essai.auth.signInWithPassword({ email: adresseClient(c.telephone), password: String(d.passe ?? '') });
+    if (faux) throw new Refus('Mot de passe incorrect.', 403);
+    await essai.auth.signOut({ scope: 'local' });
+    const pris = new Refus('Ce numéro a déjà un compte. Écrivez-nous pour le récupérer.', 409);
+    const { data: deja } = await db.from('clients').select('id').eq('telephone', tel).maybeSingle(); if (deja) throw pris;
+    const change = (t: string) => db.auth.admin.updateUserById(c.id, { email: adresseClient(t), email_confirm: true });
+    let { error } = await change(tel);
+    if (error?.code === 'email_exists') { await db.rpc('liberer_adresse', { p_email: adresseClient(tel) }); ({ error } = await change(tel)); }
+    if (error) throw error.code === 'email_exists' ? pris : error;
+    const { error: e } = await db.from('clients').update({ telephone: tel }).eq('id', c.id);
+    if (e) { await change(c.telephone); throw e.code === '23505' ? pris : e; }
+    return { telephone: tel };
   },
   /** Client qui a perdu son code : l'équipe en crée un nouveau et le lui envoie */
   async nouveau_code_client(d, req) {

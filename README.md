@@ -11,7 +11,8 @@ Retirer aussi la balise `noindex` de `index.html`.
 
 ## Commandes, comptes et espace équipe
 
-- `boutique.js` : commande, compte client et suivi, bouton WhatsApp. Le catalogue vient de la base ; celui de `app.js` ne sert que de secours.
+- `compte.html`, `compte.js`, `compte.css` : espace client (connexion, commandes et suivi, profil, mot de passe). `session.js` : lien avec la base, partagé avec la boutique.
+- `boutique.js` : commande et bouton WhatsApp. Le catalogue vient de la base ; celui de `app.js` ne sert que de secours.
 - `admin/` : site séparé pour l'équipe, publié dans son propre projet Vercel (dossier racine `admin`). Il n'est ni lié ni publié avec la boutique.
 - `supabase/migrations/` : tables, règles d'accès et fonctions. `supabase/functions/boutique/` : création des commandes et des comptes, avec les prix de la base.
 
