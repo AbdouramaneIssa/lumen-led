@@ -22,8 +22,8 @@ const tick=()=>{q=0;const h=document.documentElement,m=h.scrollHeight-innerHeigh
 const ask=()=>{q||(q=requestAnimationFrame(tick))};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
 
 /* Interrupteur : éteint la bannière, le pointeur devient une lampe torche */
-const cord=$('#cord');cord.onclick=()=>{const off=hero.classList.toggle('eteint');slides.classList.remove('go');cord.setAttribute('aria-pressed',!off);cord.lastElementChild.textContent=off?'Allumer':'Éteindre';stop()};
-hero.addEventListener('pointermove',e=>{const r=$('.nuit').getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
+const cord=$('#cord');cord.onclick=()=>{const off=hero.classList.toggle('eteint');slides.classList.remove('go');slides.scrollTo({left:0});cord.setAttribute('aria-pressed',!off);cord.lastElementChild.textContent=off?'Allumer':'Éteindre';stop()};
+hero.addEventListener('pointermove',e=>{const r=slides.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
 
 /* La bannière avance seule jusqu'à la première action du visiteur */
 let auto=setInterval(()=>{if(document.hidden||scrollY>hero.offsetHeight*.6||hero.matches(':hover,:focus-within'))return;const n=slides.children.length,i=Math.round(slides.scrollLeft/slides.clientWidth);slides.scrollTo({left:(i+1)%n*slides.clientWidth,behavior:'smooth'})},7000);

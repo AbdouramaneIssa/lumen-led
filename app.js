@@ -1,46 +1,44 @@
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const CURRENCY='EUR'; // devise à confirmer avec le client (ex. 'XAF', 'XOF')
-const money=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:CURRENCY}).format(v);
+const money=v=>new Intl.NumberFormat('fr-FR').format(v)+'\u00a0FCFA';
 
-const {lamp,art}=LumenArt;
+const pic=k=>`<img src="img/${k}.webp" alt="" loading="lazy">`;
 
-/* Catalogue d'exemple : [nom, caractéristiques, prix, catégorie, dessin, fond, groupe] */
-const cats=[['Intérieur','cage','bgn'],['Extérieur','wall','bgb'],['Rubans LED','strip','bgn'],['Ampoules et tubes','bulb','bgb'],['Panneaux LED','panel','bgn'],['Plafonniers LED','ceil','bgb'],['Spots encastrés','spot','bgn']];
+/* Catalogue d'exemple : [nom, caractéristiques, prix en FCFA, catégorie, image, groupe] */
+const cats=[['Intérieur','cage'],['Extérieur','wall'],['Rubans LED','strip'],['Ampoules et tubes','bulb'],['Panneaux LED','panel'],['Plafonniers LED','ceil'],['Spots encastrés','spot'],['Solaire et secours','solar']];
 const items=[
-['Ampoule LED E27, 9 W','4000K · 806 lm · E27',3.9,'Ampoules et tubes','bulb','bgb','new'],
-['Ruban LED 5 m, découpable','3000K · 24 V · IP20',18.9,'Rubans LED','strip','bgn','new'],
-['Panneau LED 60 × 60 cm, 40 W','4000K · 4000 lm',29.9,'Panneaux LED','panel','bgb','new'],
-['Spot encastré orientable, 7 W','3000K · 560 lm',8.5,'Spots encastrés','spot','bgn','new'],
-['Plafonnier rond, 24 W, Ø 30 cm','4000K · 2200 lm',21.9,'Plafonniers LED','ceil','bgb','new'],
-['Tube LED T8, 120 cm, 18 W','6000K · 1800 lm · G13',6.9,'Ampoules et tubes','tube','bgn','new'],
-['Suspension dôme en métal, Ø 40 cm','E27',45.9,'Intérieur','dome','bgb','deco'],
-['Suspension globe en verre opalin','E27',39.9,'Intérieur','globe','bgn','deco'],
-['Suspension filaire géométrique','E27',34.9,'Intérieur','cage','bgb','deco'],
-['Lampe champignon rechargeable','3000K · USB-C',24.9,'Intérieur','mush','bgn','deco'],
-['Lampadaire trépied','E27',79.9,'Intérieur','floor','bgb','deco'],
-['Lampe de table avec abat-jour','E27',32.9,'Intérieur','table','bgn','deco'],
-['Applique double faisceau, 12 W','3000K · IP65',22.9,'Extérieur','wall','bgn','ext'],
-['Borne de jardin, 80 cm','4000K · IP65',36.9,'Extérieur','bollard','bgb','ext'],
-['Ruban LED étanche, 5 m','6000K · 24 V · IP65',27.9,'Extérieur','strip','bgn','ext'],
-['Plafonnier étanche pour terrasse','4000K · IP54',25.9,'Extérieur','ceil','bgb','ext'],
-['Spot de sol encastrable','3000K · IP67',19.9,'Extérieur','spot','bgn','ext'],
-['Suspension globe pour véranda','E27 · IP44',42.9,'Extérieur','globe','bgb','ext']
-].map((a,id)=>({id,n:a[0],s:a[1],p:a[2],c:a[3],k:a[4],b:a[5],g:a[6]}));
-const card=p=>`<article class="pr"><i>${art(p.k,p.b)}</i><small>${p.s}</small><h3>${p.n}</h3><span class="st">En stock</span><strong>${money(p.p)}</strong><button class="btn o" data-add="${p.id}" aria-label="Ajouter au panier : ${p.n}">Ajouter</button></article>`;
-$$('[data-a]').forEach(e=>e.innerHTML=art(e.dataset.a));
+['Ampoule LED E27, 9 W','4000K · 806 lm · E27',1500,'Ampoules et tubes','bulb','new'],
+['Ruban LED 5 m, découpable','3000K · 24 V · IP20',9500,'Rubans LED','strip','new'],
+['Panneau LED 60 × 60 cm, 40 W','4000K · 4000 lm',18000,'Panneaux LED','panel','new'],
+['Spot encastré orientable, 7 W','3000K · 560 lm',3500,'Spots encastrés','spot','new'],
+['Plafonnier rond, 24 W, Ø 30 cm','4000K · 2200 lm',9000,'Plafonniers LED','ceil','new'],
+['Tube LED T8, 120 cm, 18 W','6000K · 1800 lm · G13',3500,'Ampoules et tubes','tube','new'],
+['Suspension dôme en métal, Ø 40 cm','E27',25000,'Intérieur','dome','deco'],
+['Suspension globe en verre opalin','E27',22000,'Intérieur','globe','deco'],
+['Suspension filaire géométrique','E27',18000,'Intérieur','cage','deco'],
+['Lampe champignon rechargeable','3000K · USB-C',12500,'Solaire et secours','mush','deco'],
+['Lampadaire trépied en bois','E27',45000,'Intérieur','floor','deco'],
+['Lampe de table avec abat-jour','E27',17500,'Intérieur','table','deco'],
+['Projecteur solaire 100 W et son panneau','6000K · IP65',28000,'Solaire et secours','solar','ext'],
+['Ampoule rechargeable E27, 12 W','Reste allumée sans courant',3500,'Solaire et secours','rech','ext'],
+['Applique double faisceau, 12 W','3000K · IP65',12000,'Extérieur','wall','ext'],
+['Borne de jardin, 80 cm','4000K · IP65',22000,'Extérieur','bollard','ext'],
+['Ruban LED étanche, 5 m','6000K · 24 V · IP65',14500,'Extérieur','stripx','ext'],
+['Plafonnier étanche pour véranda','4000K · IP54',13000,'Extérieur','ceilx','ext']
+].map((a,id)=>({id,n:a[0],s:a[1],p:a[2],c:a[3],k:a[4],g:a[5]}));
+const card=p=>`<article class="pr"><i>${pic(p.k)}</i><small>${p.s}</small><h3>${p.n}</h3><span class="st">En stock</span><strong>${money(p.p)}</strong><button class="btn o" data-add="${p.id}" aria-label="Ajouter au panier : ${p.n}">Ajouter</button></article>`;
 $$('[data-g]').forEach(e=>e.innerHTML=items.filter(p=>p.g===e.dataset.g).map(card).join(''));
-$('#gc').innerHTML=cats.map(([n,k,b])=>`<button data-c="${n}"><i>${lamp(k,b)}</i><span>${n}</span></button>`).join('');
-$('#ml').innerHTML=cats.map(([n,k,b])=>`<button data-c="${n}"><i>${lamp(k,b)}</i>${n}</button>`).join('');
-$('#gs').innerHTML=[['Cuisine','cuisine','Intérieur'],['Salon','salonp','Intérieur'],['Chambre','chambre','Intérieur'],['Extérieur','exte','Extérieur'],['Bureau','bureau','Panneaux LED'],['Salle de bains','bain','Spots encastrés']].map(([n,k,c])=>`<button data-c="${c}"><i>${art(k)}</i><span>${n}</span></button>`).join('');
-$('#gb').innerHTML=[['bulb','bgb','Quelle ampoule LED pour remplacer une ancienne ?','Comparez les lumens, pas les watts : 806 lm équivalent à une ampoule classique de 60 W.'],['bollard','bgn','Comprendre l’indice IP','IP20 pour une pièce sèche, IP44 contre les éclaboussures, IP65 pour l’extérieur exposé.'],['office','','Blanc chaud ou blanc froid ?','3000K pour se détendre, 4000K pour travailler, 6000K pour les ateliers.'],['strip','bgn','Choisir l’alimentation d’un ruban LED','Additionnez les watts du ruban, puis gardez environ 20 % de marge.']].map(([k,b,t,x])=>`<article><i>${art(k,b)}</i><h3>${t}</h3><p>${x}</p></article>`).join('');
+$('#gc').innerHTML=cats.map(([n,k])=>`<button data-c="${n}"><i>${pic(k)}</i><span>${n}</span></button>`).join('');
+$('#ml').innerHTML=cats.map(([n,k])=>`<button data-c="${n}"><i>${pic(k)}</i>${n}</button>`).join('');
+$('#gs').innerHTML=[['Cuisine','cuisine','Intérieur'],['Salon','salon','Intérieur'],['Chambre','chambre','Intérieur'],['Cour et jardin','jardin','Extérieur'],['Bureau','bureau','Panneaux LED'],['Salle de bains','bain','Spots encastrés']].map(([n,k,c])=>`<button data-c="${c}"><i>${pic(k)}</i><span>${n}</span></button>`).join('');
+$('#gb').innerHTML=[['g-ampoule','Quelle ampoule LED pour remplacer une ancienne ?','Comparez les lumens, pas les watts : 806 lm équivalent à une ampoule classique de 60 W.'],['solar','Rester éclairé pendant un délestage','Une ampoule rechargeable dans chaque pièce de passage, un projecteur solaire pour la cour.'],['g-blanc','Blanc chaud ou blanc froid ?','3000K pour se détendre, 4000K pour travailler, 6000K pour les ateliers.'],['g-ip','Extérieur : comprendre l’indice IP','IP44 contre les éclaboussures, IP65 pour une façade exposée à la saison des pluies.']].map(([k,t,x])=>`<article><i>${pic(k)}</i><h3>${t}</h3><p>${x}</p></article>`).join('');
 
 /* Panier */
-let cart={};try{const s=JSON.parse(localStorage.getItem('lumen-cart'))||{};for(const i in s)if(items[i]&&s[i]>0)cart[i]=s[i]|0}catch{}
+let cart={};try{const s=JSON.parse(localStorage.getItem('lumen-cart-xaf'))||{};for(const i in s)if(items[i]&&s[i]>0)cart[i]=s[i]|0}catch{}
 const draw=()=>{const l=Object.entries(cart),n=l.reduce((a,[,q])=>a+q,0);$('#n').textContent=n;
-$('#cl').innerHTML=l.length?l.map(([i,q])=>{const p=items[i];return`<div class="ln"><i>${art(p.k,p.b)}</i><div><b>${p.n}</b><div class="qt"><button data-q="${i},-1" aria-label="Retirer un">−</button><span>${q}</span><button data-q="${i},1" aria-label="Ajouter un">+</button></div></div><span>${money(p.p*q)}</span></div>`}).join(''):'<p>Votre panier est vide. Parcourez les catégories pour commencer.</p>';
-$('#cf').innerHTML=l.length?`<p><span>Total</span><span>${money(l.reduce((a,[i,q])=>a+items[i].p*q,0))}</span></p><button class="btn" data-t="Le paiement et la commande seront activés sur la version finale.">Commander</button>`:'';
-try{localStorage.setItem('lumen-cart',JSON.stringify(cart))}catch{}};draw();
+$('#cl').innerHTML=l.length?l.map(([i,q])=>{const p=items[i];return`<div class="ln"><i>${pic(p.k)}</i><div><b>${p.n}</b><div class="qt"><button data-q="${i},-1" aria-label="Retirer un">−</button><span>${q}</span><button data-q="${i},1" aria-label="Ajouter un">+</button></div></div><span>${money(p.p*q)}</span></div>`}).join(''):'<p>Votre panier est vide. Parcourez les catégories pour commencer.</p>';
+$('#cf').innerHTML=l.length?`<p><span>Total</span><span>${money(l.reduce((a,[i,q])=>a+items[i].p*q,0))}</span></p><button class="btn" data-t="Le paiement et la commande seront activés sur la version finale.">Commander</button><small class="pay">Orange Money, MTN MoMo ou paiement à la livraison</small>`:'';
+try{localStorage.setItem('lumen-cart-xaf',JSON.stringify(cart))}catch{}};draw();
 let tm;const toast=t=>{const e=$('#toast'),d=$('dialog[open]');(d||document.body).append(e);e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2800)};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const show=(t,l)=>{$$('dialog[open]').forEach(d=>d.close());$('#rt').textContent=`${t} (${l.length})`;$('#rg').innerHTML=l.map(card).join('')||'<p style="grid-column:1/-1;padding:24px 12px">Aucun produit trouvé. Essayez « ampoule » ou « spot ».</p>';$('#results').hidden=false;dispatchEvent(new Event('lumen:list'))};
