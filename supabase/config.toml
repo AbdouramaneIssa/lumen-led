@@ -1,0 +1,4 @@
+project_id = "fznsakkrblkvwvtzbsuc"
+
+[functions.boutique]
+verify_jwt = false
