@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Lumen éclairage LED</title>
+<meta name="claude:search" content="Maquette de boutique en ligne d'éclairage LED : ampoules, rubans, panneaux, spots et luminaires. On parcourt les catégories, on cherche un produit et on remplit un panier. Style quadrillé bleu marine, bleu vif, orange et blanc, titres à chasse fixe. Site e-commerce, vitrine, boutique de luminaires.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ampoules, rubans LED, spots et luminaires pour équiper toute la maison.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="or" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a45"/><stop offset=".45" stop-color="#ff390c"/><stop offset="1" stop-color="#b92200"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4390"/><stop offset=".5" stop-color="#002366"/><stop offset="1" stop-color="#00143c"/></linearGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#edf0f3"/><stop offset="1" stop-color="#bcc6d4"/></linearGradient>
+<linearGradient id="bgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a94"/><stop offset="1" stop-color="#001a4d"/></linearGradient>
+<linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d61f2"/><stop offset="1" stop-color="#1836bd"/></linearGradient>
+<linearGradient id="bgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a33"/><stop offset="1" stop-color="#e02c04"/></linearGradient>
+<linearGradient id="bgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf0f3"/><stop offset="1" stop-color="#d5dce5"/></linearGradient>
+</defs></svg>
+
+<div class="top"><p>Livraison à domicile · Conseil technique avant achat · Matériel LED importé en direct</p><nav aria-label="Liens rapides"><a href="#apropos">La société</a><a href="#pro" class="pill">Accès professionnel</a></nav></div>
+<header>
+ <button class="ic round" id="bmenu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <a class="logo" href="#accueil" aria-label="Lumen, accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff390c"/><path d="M13 9v22h15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="26" cy="15" r="4" fill="#fff"/></svg>Lumen</a>
+ <form id="fsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Rechercher des ampoules, des rubans LED…" aria-label="Rechercher un produit"></form>
+ <button class="ic" id="bcart" aria-label="Voir le panier"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="n">0</b></button>
+</header>
+<main id="accueil">
+<section id="results" hidden><div class="head"><h2 id="rt"></h2><button class="link" id="rx">Fermer</button></div><div class="prods" id="rg"></div></section>
+<section class="hero">
+ <div class="slides" id="slides" tabindex="0" aria-label="À la une">
+  <a class="slide" href="#deco"><i data-a="heroA"></i><div><h1>Suspensions design</h1><p>La lumière qui habille la pièce</p><span class="btn w">Voir la collection</span></div></a>
+  <a class="slide" href="#ext"><i data-a="heroB"></i><div><h2>Éclairage extérieur</h2><p>Façades, jardins et allées</p><span class="btn w">Voir la sélection</span></div></a>
+ </div>
+ <div class="arr"><button id="pv" aria-label="Précédent">←</button><button id="nx" aria-label="Suivant">→</button></div>
+ <a class="tile" href="#cats"><i data-a="stock"></i><h2>Tout l’éclairage de la maison</h2></a>
+ <a class="tile" href="#pro"><i data-a="pro"></i><h2>Vous êtes professionnel&nbsp;? Travaillons ensemble.</h2></a>
+</section>
+<section class="split"><div><small>Éclairage LED pour la maison</small><h2 class="big">Toutes les LED au meilleur prix</h2><p>Nous importons directement nos ampoules, rubans et luminaires. Moins d’intermédiaires, un matériel choisi pour votre installation, une commande en quelques clics.</p><p class="row"><a class="btn" href="#new">Voir les nouveautés</a><a class="btn o" href="#contact">Parler à un expert</a></p></div><i data-a="shelf"></i></section>
+<ul class="bar"><li>Commande en ligne</li><li>Conseil technique spécialisé</li><li>Importation directe</li><li>Livraison à domicile</li></ul>
+<section id="cats"><div class="head"><h2>Acheter par catégorie</h2></div><div class="cats" id="gc"></div></section>
+<section id="new" class="gr"><div class="head"><h2>Nouveautés</h2></div><div class="prods" data-g="new"></div></section>
+<section><div class="head"><h2>Acheter par espace</h2></div><div class="cats six" id="gs"></div></section>
+<section id="deco" class="gr"><div class="head"><h2>Lampes et éclairage décoratif</h2><button class="link" data-c="Intérieur">Tout voir →</button></div><div class="prods" data-g="deco"></div></section>
+<section id="ext"><div class="head"><h2>Éclairage extérieur</h2><button class="link" data-c="Extérieur">Tout voir →</button></div><div class="prods" data-g="ext"></div></section>
+<section id="promo"><div class="head"><div><small>Découvrez plus</small><h2>Ne manquez pas nos promotions</h2></div></div>
+ <div class="promo"><button data-c="Ampoules et tubes" class="p1"><small>Éclairage technique LED</small><strong>Remplacez vos ampoules halogènes et économisez jusqu’à</strong><em>80&nbsp;%</em><span class="btn">Voir les ampoules</span></button>
+ <a href="#contact" class="p2" id="pro"><small>Pour les professionnels</small><strong>Tarifs et conseils pour votre entreprise</strong><span class="btn w">Demander un devis</span></a>
+ <button data-c="Panneaux LED" class="tile"><i data-a="office"></i><h3>Panneaux LED pour bureaux et commerces</h3></button>
+ <button data-c="Rubans LED" class="tile"><i data-a="salon"></i><h3>Un salon propice à la détente</h3></button></div></section>
+<section id="apropos"><div class="head"><div><small>Notre métier</small><h2>Pourquoi acheter chez Lumen</h2></div></div><div class="why">
+ <div><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V4h5v17z"/></svg><h3>Importation directe</h3><p>Le matériel vient directement des fabricants, sans intermédiaire dans le prix.</p></div>
+ <div><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM8 12l3 3 5-6"/></svg><h3>Matériel sélectionné</h3><p>Chaque fiche indique la puissance, la teinte et l’indice de protection.</p></div>
+ <div><svg viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><h3>Livraison à domicile</h3><p>Commandez en ligne et recevez vos produits chez vous ou sur votre chantier.</p></div>
+ <div><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM19 19c0 2-3 2-6 2"/></svg><h3>Conseil d’expert</h3><p>On vous aide à choisir le bon éclairage et à équiper toute l’installation.</p></div></div></section>
+<section class="split dark" id="contact"><i data-a="shop"></i><div><small>Parlons de votre projet</small><h2>Une maison à équiper&nbsp;? Dites-nous ce qu’il vous faut</h2><ul><li>Choix des ampoules et des luminaires</li><li>Éclairage complet, pièce par pièce</li><li>Commandes en quantité pour les chantiers</li></ul><button class="btn w" data-t="Le numéro WhatsApp de la société sera branché ici.">Nous écrire sur WhatsApp</button></div></section>
+<section><div class="head"><div><small>Guides</small><h2>Bien choisir votre éclairage</h2></div></div><div class="blog" id="gb"></div></section>
+</main>
+<form class="news" id="fnews"><div><h2>Illuminez votre boîte de réception</h2><p>Offres, nouveautés et guides d’éclairage.</p></div><div class="row"><input id="mail" type="email" required placeholder="Votre e-mail" aria-label="Votre e-mail"><button class="btn w">M’abonner</button></div></form>
+<footer><div class="cols"><div><a class="logo" href="#accueil">Lumen</a><p>Ampoules, LED et luminaires pour l’aménagement électrique de la maison.</p></div>
+<div><h3>Produits</h3><button data-c="Ampoules et tubes">Ampoules et tubes</button><button data-c="Rubans LED">Rubans LED</button><button data-c="Panneaux LED">Panneaux LED</button><button data-c="Spots encastrés">Spots encastrés</button><button data-c="Extérieur">Éclairage extérieur</button></div>
+<div><h3>Aide</h3><a href="#contact">Contact</a><a href="#contact">Livraison</a><a href="#pro">Accès professionnel</a></div>
+<div><h3>Entreprise</h3><a href="#apropos">À propos</a><a href="#gb">Guides</a></div></div>
+<p class="note">Maquette de présentation. Le nom, les produits, les prix et les conditions sont des exemples à remplacer.</p></footer>
+<button class="wa" data-t="Le numéro WhatsApp de la société sera branché ici." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.500 19zM9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1L11 7z"/></svg></button>
+<dialog id="dmenu" class="left" aria-label="Menu"><div class="dh"><h2>Catégories</h2><button class="ic x" aria-label="Fermer">✕</button></div><div id="ml"></div></dialog>
+<dialog id="dcart" aria-label="Panier"><div class="dh"><h2>Votre panier</h2><button class="ic x" aria-label="Fermer">✕</button></div><div id="cl"></div><div id="cf"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
