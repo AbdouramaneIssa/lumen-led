@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ampoules, rubans LED, spots, solaire et luminaires pour équiper toute la maison à Douala, Yaoundé et partout au Cameroun.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#002366">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://fznsakkrblkvwvtzbsuc.supabase.co" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23ff390c'/%3E%3Cpath d='M13 9v22h15' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='26' cy='15' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"></head><body>
-
+<a class="saut" href="#accueil">Aller au contenu</a>
 <div class="top"><p>Livraison à Douala et Yaoundé · Paiement Orange Money et MTN MoMo · Prix en FCFA</p><nav aria-label="Liens rapides"><a href="#apropos">La société</a><a href="#pro" class="pill">Accès professionnel</a></nav></div>
 <header>
  <button class="ic round" id="bmenu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -18,7 +20,7 @@
  <button class="ic" id="bcart" aria-label="Voir le panier"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="n">0</b></button>
 <div id="led" aria-hidden="true"></div></header>
 <main id="accueil">
-<section id="results" hidden><div class="head"><h2 id="rt"></h2><button class="link" id="rx">Fermer</button></div><div class="prods" id="rg"></div></section>
+<section id="results" hidden aria-label="Liste des produits"><button class="link" id="rx">← Accueil</button><div class="head"><div><h2 id="rt"></h2><p id="rn" role="status"></p></div><select id="tri" aria-label="Trier les produits"><option value="0">Trier</option><option value="1">Prix croissant</option><option value="-1">Prix décroissant</option></select></div><div class="puces" id="puces" role="group" aria-label="Rayons"></div><div class="prods" id="rg"></div></section>
 <section class="hero">
  <div class="slides" id="slides" tabindex="0" aria-label="À la une">
   <a class="slide" href="#deco"><i class="scene"><picture><source media="(max-width:640px)" srcset="img/piece-m.webp"><img src="img/piece.webp" width="1760" height="1024" fetchpriority="high" alt="Un séjour camerounais éclairé le soir : tenture ndop, chapeau juju et suspensions orange"></picture><picture class="mi"><source media="(max-width:640px)" srcset="img/piece-mi-m.webp"><img src="img/piece-mi.webp" alt=""></picture><picture class="no"><source media="(max-width:640px)" srcset="img/piece-nuit-m.webp"><img src="img/piece-nuit.webp" alt=""></picture></i><div><h1>Allumez toute la maison</h1><p>Suspensions, rubans et lampes LED</p><span class="btn w">Voir la collection</span></div></a>
@@ -32,7 +34,7 @@
 <section class="split"><div><small>Éclairage LED pour la maison</small><h2 class="big">Toutes les LED au meilleur prix</h2><p>Nous importons directement nos ampoules, rubans et luminaires. Moins d’intermédiaires, des prix en FCFA, et des lampes rechargeables ou solaires qui prennent le relais pendant les délestages.</p><p class="row"><a class="btn" href="#new">Voir les nouveautés</a><a class="btn o" href="#contact">Parler à un expert</a></p></div><i><video id="loop" muted loop playsinline preload="metadata" poster="media/salon.jpg" aria-label="Un séjour camerounais dont les lampes s’allument une à une"><source src="media/salon.mp4" type="video/mp4"></video></i></section>
 <div class="bar"><ul><li>Commande en ligne</li><li>Orange Money et MTN MoMo</li><li>Livraison à Douala et Yaoundé</li><li>Importation directe</li></ul></div>
 <section id="cats"><div class="head"><h2>Acheter par catégorie</h2></div><div class="cats huit" id="gc"></div></section>
-<section id="new" class="gr"><div class="head"><h2>Nouveautés</h2></div><div class="prods" data-g="new"></div></section>
+<section id="new" class="gr"><div class="head"><h2>Nouveautés</h2><button class="link" data-c="Tous">Tout voir →</button></div><div class="prods" data-g="new"></div></section>
 <section><div class="head"><h2>Acheter par espace</h2></div><div class="cats six" id="gs"></div></section>
 <section id="deco" class="gr"><div class="head"><h2>Lampes et éclairage décoratif</h2><button class="link" data-c="Intérieur">Tout voir →</button></div><div class="prods" data-g="deco"></div></section>
 <section id="ext"><div class="head"><div><small>Pour la cour, et quand le courant saute</small><h2>Extérieur, solaire et délestage</h2></div><button class="link" data-c="Solaire et secours">Tout voir →</button></div><div class="prods" data-g="ext"></div></section>
@@ -58,6 +60,7 @@
 <button class="wa" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.500 19zM9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1L11 7z"/></svg></button>
 <dialog id="dmenu" class="left" aria-label="Menu"><div class="dh"><h2>Catégories</h2><button class="ic x" aria-label="Fermer">✕</button></div><div id="ml"></div></dialog>
 <dialog id="dcart" aria-label="Panier"><div class="dh"><h2>Votre panier</h2><button class="ic x" aria-label="Fermer">✕</button></div><div id="cl"></div><div id="cf"></div></dialog>
+<dialog id="dpr"><button class="ic x" aria-label="Fermer la fiche">✕</button><div id="vpr"></div></dialog>
 <dialog id="dcmd" aria-labelledby="tcmd"><div class="dh"><h2 id="tcmd">Passer la commande</h2><button class="ic x" aria-label="Fermer">✕</button></div><div id="vcmd"></div></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script><script src="session.js"></script><script src="boutique.js"></script><script src="motion.js"></script></body></html>

@@ -37,5 +37,5 @@ $('#dcmd').scrollTop=0;const k=$('#bcopie');if(k)k.onclick=()=>navigator.clipboa
 
 /* Retour depuis l'espace client avec « Commander à nouveau » */
 if(location.hash==='#panier'){history.replaceState(null,'',location.pathname);chargeCatalogue.then(()=>$('#bcart').click())}
-document.addEventListener('click',e=>{if(e.target.closest('#bcmd'))formulaire();if(e.target.closest('[data-wa]'))ecrire('Bonjour LUMEN Sarl, je souhaite un renseignement sur vos luminaires.')});
+document.addEventListener('click',e=>{if(e.target.closest('#bcmd'))formulaire();const w=e.target.closest('[data-wa]');if(w)ecrire(w.dataset.wa||'Bonjour LUMEN Sarl, je souhaite un renseignement sur vos luminaires.')});
 }

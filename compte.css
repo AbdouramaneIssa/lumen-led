@@ -12,3 +12,8 @@
 .ec .etapes{list-style:none;padding:0;margin:0}.ec .etapes li:last-child{padding-bottom:0}.msg{background:var(--g);border-radius:8px;padding:8px 12px;margin:6px 0 0;font-weight:400;font-size:15px;overflow-wrap:anywhere}
 .art{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--l);font-size:15px}.art span{display:block;font-size:14px;opacity:.8}.art b{font:500 15px var(--m);white-space:nowrap}.tot{display:flex;justify-content:space-between;padding-top:14px;font:500 18px var(--m)}
 @media(max-width:860px){.cx{grid-template-columns:1fr;align-content:start}.cx>i{height:170px}.cx>div{align-self:start}.ecran{grid-template-columns:1fr;gap:18px;padding-top:0}.ec header{flex-wrap:nowrap}.ecran nav{grid-template-columns:1fr 1fr;position:static;background:#fff;margin-inline:calc(-1*max(3vw,16px));padding:8px max(3vw,16px);border-bottom:1px solid var(--l)}.ecran nav>*{padding:0 14px}.ecran nav button{margin:0}.dd{grid-template-columns:1fr}.ec header .btn{padding:0 14px;font-size:13px}.row .btn{width:100%}}
+
+/* Chaque écran arrive en douceur, les cartes répondent au toucher */
+#vue>*{animation:arrive .3s var(--eo) backwards}#vue>:nth-child(2){animation-delay:.04s}#vue>:nth-child(n+3){animation-delay:.08s}@keyframes arrive{from{opacity:0;translate:0 10px}}
+.cc{transition:border-color .15s,scale .16s var(--eo)}.cc:active{scale:.99}.barre b{transition:background-color .3s}
+@media(prefers-reduced-motion:reduce){#vue>*{animation:none}}

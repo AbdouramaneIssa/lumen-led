@@ -26,7 +26,7 @@ const cord=$('#cord');cord.onclick=()=>{const off=hero.classList.toggle('eteint'
 hero.addEventListener('pointermove',e=>{const r=slides.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
 
 /* La bannière avance seule jusqu'à la première action du visiteur */
-let auto=setInterval(()=>{if(document.hidden||scrollY>hero.offsetHeight*.6||hero.matches(':hover,:focus-within'))return;const n=slides.children.length,i=Math.round(slides.scrollLeft/slides.clientWidth);slides.scrollTo({left:(i+1)%n*slides.clientWidth,behavior:'smooth'})},7000);
+let auto=setInterval(()=>{if(document.hidden||!slides.clientWidth||scrollY>hero.offsetHeight*.6||hero.matches(':hover,:focus-within'))return;const n=slides.children.length,i=Math.round(slides.scrollLeft/slides.clientWidth);slides.scrollTo({left:(i+1)%n*slides.clientWidth,behavior:'smooth'})},7000);
 const stop=()=>{clearInterval(auto)};for(const x of['pointerdown','keydown','wheel'])slides.addEventListener(x,stop,{passive:true,once:true});$('.arr').addEventListener('click',stop,{once:true});
 
 /* Vidéo : lecture seulement quand elle est visible */
@@ -36,10 +36,10 @@ const v=$('#loop');new IntersectionObserver(([e])=>e.isIntersecting?v.play().cat
 const pc=$('#pc');new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);pc.textContent=Math.round(80*(1-(1-k)**4))+'\u00a0%';k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.6}).observe(pc);
 
 /* Inclinaison des images au survol */
-if(fin)document.addEventListener('pointermove',e=>{const i=e.target.closest?.('.pr i,.cats i');if(tick.i&&tick.i!==i){tick.i.style.transform=''}tick.i=i;if(!i)return;const r=i.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;i.style.transform=`perspective(600px) rotateY(${x*13}deg) rotateX(${-y*13}deg)`},{passive:true});
+if(fin)document.addEventListener('pointermove',e=>{const i=e.target.closest?.('.pr,.cats button')?.querySelector('i');if(tick.i&&tick.i!==i){tick.i.style.transform=''}tick.i=i;if(!i)return;const r=i.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;i.style.transform=`perspective(600px) rotateY(${x*13}deg) rotateX(${-y*13}deg)`},{passive:true});
 
 /* Le produit vole jusqu'au panier */
-addEventListener('lumen:add',e=>{const i=e.detail.closest('.pr')?.querySelector('i');if(!i)return;const a=i.getBoundingClientRect(),b=$('#bcart').getBoundingClientRect(),g=i.cloneNode(true);g.className='fly';g.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(g);
+addEventListener('lumen:add',e=>{const i=e.detail?.querySelector('i');if(!i)return;const a=i.getBoundingClientRect(),b=$('#bcart').getBoundingClientRect(),g=i.cloneNode(true);g.className='fly';g.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(g);
  const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
  g.animate([{transform:'none'},{transform:`translate(${dx*.35}px,${dy*.6-50}px) scale(.6)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.08)`}],{duration:750,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{g.remove();const n=$('#bcart');n.classList.remove('hop');void n.offsetWidth;n.classList.add('hop')}});
 }
