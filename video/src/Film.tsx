@@ -32,7 +32,7 @@ const Gamme = () => {
         const lit = allume(f, 24 + i * PAS);
         return (
           <div key={k} style={{flex: 1, position: 'relative', overflow: 'hidden', background: C.nuit, borderLeft: i ? '3px solid #fff' : 0, translate: `0 ${(i % 2 ? -1 : 1) * ramp(f, i * 2, 26 + i * 2, 1090, 0)}px`}}>
-            <Img src={staticFile(`produits/${k}.jpg`)} style={{position: 'absolute', height: 1080, width: 1080, left: -380, filter: `brightness(${0.2 + lit * 0.8})`, scale: ramp(f, 24 + i * PAS, 150, 0.62, 0.68, Easing.out(Easing.quad)), transformOrigin: '50% 50%'}} />
+            <Img src={staticFile(`produits/${k}.jpg`)} style={{position: 'absolute', height: 1080, width: 320, filter: `brightness(${0.2 + lit * 0.8})`, scale: ramp(f, 24 + i * PAS, 150, 1, 1.07, Easing.out(Easing.quad))}} />
             <div style={{position: 'absolute', bottom: 70, width: '100%', textAlign: 'center', color: '#fff', font: `400 38px ${MONO}`, letterSpacing: '-0.03em', opacity: 0.3 + lit * 0.7}}>{nom}</div>
           </div>);
       })}
@@ -80,7 +80,7 @@ const Signature = () => {
       <svg viewBox="0 0 1920 1080" width="1920" height="1080" style={{position: 'absolute'}}>
         <circle cx={x} cy="480" r={r} fill={C.o} />
         <g transform={`translate(${x - 110} 370) scale(5.500)`} opacity={ramp(f, 38, 46, 0, 1)}>
-          <path d="M13 9v22h15" fill="none" stroke="#fff" strokeWidth="5" /><circle cx="26" cy="15" r="4" fill="#fff" opacity={0.25 + lit * 0.75} /><circle cx="26" cy="15" r="13" fill="#fff" opacity={lit * 0.25} />
+          <path d="M13 9v22h15" fill="none" stroke="#fff" strokeWidth="5" /><circle cx="26" cy="15" r="4" fill="#fff" opacity={0.25 + lit * 0.75} />
         </g>
       </svg>
       <div style={{position: 'absolute', left: 815, top: 382, display: 'flex', font: `500 172px/1.15 ${MONO}`, letterSpacing: '-0.05em', color: '#fff'}}>

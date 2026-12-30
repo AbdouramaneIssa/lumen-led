@@ -1,4 +1,4 @@
-"""Packshots du catalogue : python produits.py <sortie> <taille> <échantillons> [noms…]"""
+"""Packshots du catalogue : python produits.py <sortie> <taille> <échantillons> [noms…]   (HAUT=3.375 pour le format vertical du film)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base import *
 W = lambda: mat(S('f4f5f7'), .32, coat=.3)
@@ -17,13 +17,13 @@ def cage(z=.72):
     c = mat(OR, .3, .3); R = [(.0, .62), (.30, .34), (.62, -.16), (.3, -.58)]; n = 6; P = lambda k, i: (R[k][0]*math.cos(2*math.pi*(i+(k == 2)*.5)/n), R[k][0]*math.sin(2*math.pi*(i+(k == 2)*.5)/n), z+R[k][1])
     for i in range(n):
         for a, b in [(P(1, i), P(1, i+1)), (P(3, i), P(3, i+1)), (P(1, i), P(2, i)), (P(1, i+1), P(2, i)), (P(2, i), P(3, i)), (P(2, i), P(3, i+1)), ((.05*math.cos(i), .05*math.sin(i), z+.62), P(1, i))]: cable([a, b], .013, c, spline=False)
-    lathe([(0, z+.68), (.07, z+.68), (.08, z+.45), (.08, z+.34), (0, z+.34)], DARK()); ball(.17, LIT(7, (1, .62, .28, 1)), (0, 0, z+.12)); lathe([(.07, z+.36), (.09, z+.26), (.13, z+.2)], LIT(3, (1, .62, .28, 1))); cable([(0, 0, z+.66), (0, 0, 4)], .012, DARK(), spline=False); point((0, 0, z+.1), 55, WARM, .17)
+    lathe([(0, z+.68), (.07, z+.68), (.08, z+.45), (.08, z+.34), (0, z+.34)], DARK()); ball(.17, LIT(7, (1, .62, .28, 1)), (0, 0, z+.12)); lathe([(.07, z+.36), (.09, z+.26), (.13, z+.2)], LIT(3, (1, .62, .28, 1))); cable([(0, 0, z+.66), (0, 0, 9)], .012, DARK(), spline=False); point((0, 0, z+.1), 55, WARM, .17)
 def dome():
     z = .45; o = smooth_prof([(.86, 0), (.84, .12), (.7, .38), (.42, .6), (.16, .68), (.1, .7)])
     lathe([(r, z+h) for r, h in o], mat(OR, .28, coat=.6)); lathe([(r*.975, z+h-.012) for r, h in o], mat(WH, .5, emit=.6, ecol=(1, .8, .55, 1)))
-    lathe([(.86, z), (.84, z-.004)], mat(WH, .4)); lathe([(.1, z+.7), (.1, z+.86), (.04, z+.92), (0, z+.92)], STEEL()); cable([(0, 0, z+.9), (0, 0, 4)], .014, DARK(), spline=False); ball(.17, LIT(12), (0, 0, z+.13)); point((0, 0, z+.05), 130, WARM, .17)
+    lathe([(.86, z), (.84, z-.004)], mat(WH, .4)); lathe([(.1, z+.7), (.1, z+.86), (.04, z+.92), (0, z+.92)], STEEL()); cable([(0, 0, z+.9), (0, 0, 9)], .014, DARK(), spline=False); ball(.17, LIT(12), (0, 0, z+.13)); point((0, 0, z+.05), 130, WARM, .17)
 def globe(m=None, z=.8):
-    ball(.6, LIT(.95, (1, .85, .62, 1)), (0, 0, z)); lathe([(0, z+.78), (.09, z+.78), (.15, z+.74), (.16, z+.57), (.1, z+.55)], m or mat(OR, .3, .2)); cable([(0, 0, z+.7), (0, 0, 4)], .014, DARK(), spline=False); point((0, -.1, z), 60, WARM, .6)
+    ball(.6, LIT(.95, (1, .85, .62, 1)), (0, 0, z)); lathe([(0, z+.78), (.09, z+.78), (.15, z+.74), (.16, z+.57), (.1, z+.55)], m or mat(OR, .3, .2)); cable([(0, 0, z+.7), (0, 0, 9)], .014, DARK(), spline=False); point((0, -.1, z), 60, WARM, .6)
 def ruban(sil=False):
     pcb = mat(S('fafafa'), .5); led = LIT(5, (1, .66, .3, 1) if not sil else (.75, .87, 1, 1)); cu = mat(S('d98b4a'), .3, 1); pts = []; w = .17
     for i in range(301):
@@ -93,10 +93,10 @@ CADRE = {'bulb': (0, .96, 108), 'rech': (0, .96, 108), 'dome': (0, .95, 98), 'gl
 if __name__ == '__main__':
     out, T, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     for k in sys.argv[4:] or P:
-        s = start(T, T, spp); f, bg = P[k]; f()
+        R = float(os.environ.get('HAUT', 1)); s = start(T, int(T*R), spp); f, bg = P[k]; f()
         for o in bpy.context.collection.objects:
             if o.type == 'MESH' and any(n.type == 'MAP_RANGE' for n in o.data.materials[0].node_tree.nodes): o.visible_shadow = False
         c = S('0a3488') if bg == 'n' else S('3f63f5')
         fond(mat(c, .7)) if k != 'wall' else None
         world(c, .22); area((-3, -3.4, 4), (0, 0, .7), 2, 120); area((3.4, .4, 2.2), (0, 0, .8), .8, 150, y=3); area((0, -5, 1.2), (0, 0, .8), 3, 22)
-        x, z, l = CADRE.get(k, (0, .82, 92)); camera((x, -6.3, 1.35), (x, 0, z), l); s.render.image_settings.file_format = 'PNG'; s.render.filepath = f'{out}/{k}.png'; bpy.ops.render.render(write_still=True)
+        x, z, l = CADRE.get(k, (0, .82, 92)); camera((x, -6.3, 1.35), (x, 0, z), l*(1.1 if R > 1 else 1)).data.sensor_fit = 'HORIZONTAL'; s.render.image_settings.file_format = 'PNG'; s.render.filepath = f'{out}/{k}.png'; bpy.ops.render.render(write_still=True)
